@@ -30,6 +30,17 @@
 // console.log('D')
 
 //4
-for (var i = 0; i < 3; i++) {
-  setTimeout(() => console.log(i), 0);
-}
+// for (var i = 0; i < 3; i++) {
+//   setTimeout(() => console.log(i), 0);
+// }
+
+//Aritnmetic operators
+
+let x = 10;
+let y = 3;
+console.log(x + y); // addition
+console.log(x - y); // subtraction
+console.log(x*y); // multiplication
+console.log(x / y); // division -> quotient
+console.log(x % y); // division > remainder
+console.log(y**3); // exponent
