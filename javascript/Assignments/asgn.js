@@ -125,9 +125,25 @@
 // }
 
 //triangle formation 
-let a = 1 , b = 12, c = 10;
-if(a+b=>c || a+c=>b || c+b=>a){
+// let a = 40 , b = 12, c = 20;
+// if((a+b)>=c && (c<=b || c<=a)){
+//     console.log("triangle can be formed")
+// }else {
+//     console.log("traingle cant be formed")
+// }   --quiet a stupid one dimensional and complicated solution created here
+ 
+let a = 14 , b = 12, c = 20;
+if((a+b)>c && (a+c)>b && (c+b)>a ){
     console.log("triangle can be formed")
 }else {
     console.log("traingle cant be formed")
+} 
+
+let x = 5, y = 75, z = 7;
+if(x === y && y === z){
+    console.log("Equivalent")
+}else if(x==y|| z==y|| x==z){
+    console.log("Isoseles")
+}else{
+    console.log("Scalen") // all the side are different
 }
