@@ -163,8 +163,36 @@
 //     j-=1;
 // }
 
-for(let i=1; i<=25;i++){
-    if(i%2==0){
-        console.log(i)
-    }
+// for(let i=1; i<=25;i++){
+//     if(i%2==0){
+//         console.log(i)
+//     }
+// }
+
+// for(let i=2; i<=25; i+=2){
+//     console.log(i)
+// }
+
+
+//Funtions
+
+// function isEvenorOdd(num){
+//     if(num % 2 == 0){
+//         return 'Even';
+//     } else{
+//         return 'Odd';
+//     }
+// }
+//console.log(isEvenorOdd(5));
+// let x=5;
+// let y=55;
+// let z=82;
+// console.log('X is', isEvenorOdd(x))
+// console.log('Y is' ,isEvenorOdd(y))
+// console.log('Z is' ,isEvenorOdd(z))
+
+function fun(name){
+    console.log('Hello', name, 'Welcome to js')
 }
+let result = fun('Atik')
+console.log(result)
