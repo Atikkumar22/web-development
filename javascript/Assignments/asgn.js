@@ -191,20 +191,52 @@
 // console.log('Y is' ,isEvenorOdd(y))
 // console.log('Z is' ,isEvenorOdd(z))
 
-function fun(name){
-    console.log('Hello', name, 'Welcome to js')
-}
-let result = fun('Atik')
-console.log(result)
+// function fun(name){
+//     console.log('Hello', name, 'Welcome to js')
+// }
+// let result = fun('Atik')
+// console.log(result)
 
-function add(x , y){
-    return x+y;
-}
-let a = 10;
-let b = 30;
-let res = add(a, b); // here a and b are arguments
-console.log(res);
+// function add(x , y){
+//     return x+y;
+// }
+// let a = 10;
+// let b = 30;
+// let res = add(a, b); // here a and b are arguments
+// console.log(res);
 
-//here we are passing add(9, 1) inside console.log so first of all add(9, 1) will be grocessed so add(9, 1) will return 10 and then once we have the value processed as 10, then console.log will print 10
+// //here we are passing add(9, 1) inside console.log so first of all add(9, 1) will be grocessed so add(9, 1) will return 10 and then once we have the value processed as 10, then console.log will print 10
 
-console.log(add(9, 1));
+// console.log(add(9, 1));
+
+
+// array
+
+// let a = [];
+// let b = [3,56,6,334,'ttt','rtetr',44];
+// var c = ['name', 'of', 'something'];
+// const d = [3.14, 0.25,];
+
+// console.log(a)
+// console.log(b)
+// console.log(c)
+// console.log(d)
+// console.log(d[1])
+// d[1]=5.5;
+// console.log(d[1])
+
+// let str = "atik";
+// str[0] = "b";
+// console.log(str); // strings are immutable, hence dont update
+
+// let arr = [9,2,1,5,6];
+// arr[3] = 1121;
+// console.log(arr); // arrays are mutable, hence they get updated
+
+// // for of loop
+// for( let val of arr){
+//     console.log(val)
+// }
+// for (const char of str) {
+//     console.log(char)
+// }
