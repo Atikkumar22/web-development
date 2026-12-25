@@ -196,3 +196,15 @@ function fun(name){
 }
 let result = fun('Atik')
 console.log(result)
+
+function add(x , y){
+    return x+y;
+}
+let a = 10;
+let b = 30;
+let res = add(a, b); // here a and b are arguments
+console.log(res);
+
+//here we are passing add(9, 1) inside console.log so first of all add(9, 1) will be grocessed so add(9, 1) will return 10 and then once we have the value processed as 10, then console.log will print 10
+
+console.log(add(9, 1));
