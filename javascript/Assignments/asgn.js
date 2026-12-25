@@ -35,6 +35,7 @@
 // }
 
 //Aritnmetic operators
+
 // let x = 10;
 // let y = 3;
 // console.log(x + y); // addition
@@ -45,6 +46,7 @@
 // console.log(y**3); // exponent
 
 // Assignment Operators
+
 // let a = 10; //. here. =. just . assignes . value . from. rhs . to. lhs
 // a +=  7; //. here . + =. is. actually . doing. a . =· a. +. 2
 // console.log("Value of a.after addition is", a);
@@ -60,6 +62,7 @@
 // console.log("Value after exponent is", a);
 
 // Relational Operators
+
 // let x = 10;
 // let y = 20;
 // let z = 5;
@@ -70,13 +73,15 @@
 // console.log("x >= a", x >= a); // greater than equal to
 
 // // Logical Operators
+
 // console.log(true && false);
 // console.log(false || false);
 // console.log(true && true);
 // console.log((5<10) && (6 < 3));
 // console.log(!(3> 4));
 
-// Contional 
+// Conditional 
+
 // let isUserPremium = true;
 // let isUserVIP = false;
 
@@ -88,15 +93,41 @@
 
 // else {console.log("Please purchase either VIP or premium subscription to enjoy content on hotstar")} 
 
-let isUserPrime = false;
-let isUserDiscovery = true;
+// let isUserPrime = false;
+// let isUserDiscovery = true;
 
-if(isUserPrime) {
-if(isUserDiscovery) {
-console.log("Enjoy both prime and discovery content");}
+// if(isUserPrime) {
+// if(isUserDiscovery) {
+// console.log("Enjoy both prime and discovery content");}
 
-else {
-console.log("Enjoy prime content")}}
+// else {
+// console.log("Enjoy prime content")}}
 
-else {
-console.log("pleasebuy a subscription top enjoy cohtent");}
+// else {
+// console.log("pleasebuy a subscription top enjoy cohtent");}
+
+//odd even
+// let a = 34 ;
+//  if(a%2 == 0 ){
+//     console.log("even")
+//  } else{
+//     console.log("odd")
+//  }
+
+//smallest number
+// let x =20, y = 4, z = 6;
+// if(x<y && x < z){
+//     console.log("x is the smallest number");
+// }else if(y<x && y<z){
+//     console.log("y is the smallest");
+// }else{
+//     console.log("z is the smallest");
+// }
+
+//triangle formation 
+let a = 1 , b = 12, c = 10;
+if(a+b=>c || a+c=>b || c+b=>a){
+    console.log("triangle can be formed")
+}else {
+    console.log("traingle cant be formed")
+}
