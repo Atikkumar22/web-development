@@ -132,18 +132,39 @@
 //     console.log("traingle cant be formed")
 // }   --quiet a stupid one dimensional and complicated solution created here
  
-let a = 14 , b = 12, c = 20;
-if((a+b)>c && (a+c)>b && (c+b)>a ){
-    console.log("triangle can be formed")
-}else {
-    console.log("traingle cant be formed")
-} 
+// let a = 14 , b = 12, c = 20;
+// if((a+b)>c && (a+c)>b && (c+b)>a ){
+//     console.log("triangle can be formed")
+// }else {
+//     console.log("traingle cant be formed")
+// } 
 
-let x = 5, y = 75, z = 7;
-if(x === y && y === z){
-    console.log("Equivalent")
-}else if(x==y|| z==y|| x==z){
-    console.log("Isoseles")
-}else{
-    console.log("Scalen") // all the side are different
+// let x = 5, y = 75, z = 7;
+// if(x === y && y === z){
+//     console.log("Equivalent")
+// }else if(x==y|| z==y|| x==z){
+//     console.log("Isoseles")
+// }else{
+//     console.log("Scalen") // all the side are different
+// }
+
+//loops
+
+// let a = 0 ;
+// let i = 1;
+// while(i <=10){
+//     console.log(a += i);
+//     i += 1;
+// }
+
+// let j=20;
+// while(j>=1){
+//     console.log(j);
+//     j-=1;
+// }
+
+for(let i=1; i<=25;i++){
+    if(i%2==0){
+        console.log(i)
+    }
 }
