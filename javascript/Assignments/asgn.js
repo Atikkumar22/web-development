@@ -264,3 +264,47 @@
 // x["company"] = "Google";
 // delete x.status; // deletes the key value pair
 // console.log(x)
+
+// let y = {
+//     name: 'Nicky',
+//     company: 'Mckinsey & Co.',
+//     salary: '1cr',
+//     team: 'Devlopment',
+//     designation: 'Engineer',
+//     city: 'Tokyo',
+//     age: '27'
+// };
+
+// console.log(y)
+
+// let keyOfY = Object.keys(y); // it will return an arrays of keys in y
+// console.log(keyOfY);
+
+// let valueOfY = Object.values(y) // it return an array of values in y
+// console.log(valueOfY);
+
+// let entriesOfY = Object.entries(y)
+// console.log(entriesOfY) // return all the entries in the form array of arrays
+
+//loop over an object
+// for( const val of Object.entries(y)){
+//     console.log(val)
+// }
+
+// for(const val in Object.entries(y)){
+//     console.log(val) 
+// } // for...in visits the array’s property keys, which are its indexes, so it prints "0" through "6"
+
+//for in helps us actually loop over the keys
+// for(const keys in y){
+//     console.log(keys)
+// }
+
+// for(const keys in y){
+//     console.log(keys,y[keys])
+// }
+
+//another way
+// for (const [key, value] of Object.entries(y)) {
+//   console.log(key, value);
+// }
