@@ -240,3 +240,27 @@
 // for (const char of str) {
 //     console.log(char)
 // }
+
+
+//objects
+
+// let x = {name: "Atik",
+//     course: "MCA",
+//     year: "26-27",
+//     status:'searching'
+// }
+
+// access any value using the key
+// NOTE: from key u can access values but not vice-a-versa
+// console.log(x.name);
+// console.log(x["course"]);
+
+//are objects mutable
+// x.name = 'Atik Kumar'; //yes
+// console.log(x)
+
+// how to add a new property to an already created object
+// x.marks = 100; // if marks key is present it will update it, otherwise, it adds
+// x["company"] = "Google";
+// delete x.status; // deletes the key value pair
+// console.log(x)
