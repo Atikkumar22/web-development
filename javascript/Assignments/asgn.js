@@ -391,10 +391,34 @@ map can be a good option
 // const result = arr.reduce(sum);
 // console.log(result);
 
-function addPrices(prevResult, currValue) {
-let newPrice = prevResult.price + currValue.price;
-return {price: newPrice}
-}
-let cart = [{price: 1000000, name: "Iphone"}, {price:500, name: "backcover"}, {price: 300, name: "tempered glass"}] 
-const totalPrice = cart.reduce(addPrices);
-console.log(totalPrice, totalPrice.price);
+// function addPrices(prevResult, currValue) {
+// let newPrice = prevResult.price + currValue.price;
+// return {price: newPrice}
+// }
+// let cart = [{price: 1000000, name: "Iphone"}, {price:500, name: "backcover"}, {price: 300, name: "tempered glass"}] 
+// const totalPrice = cart.reduce(addPrices);
+// console.log(totalPrice, totalPrice.price);
+
+
+//Abstract operations
+//toprimitive
+
+let obj = {};
+console.log(10-obj); 
+/*type conversion happening here , obj.valueOf -> object(tells value on obj is object)
+*toString -> [object Object] it gives output as a string object object (read ECMA docs)
+*now 10-obj will give NaN bcoz by Abstract op obj will be converted in toNumber but since it is 
+and object it is pass to toPrimitive where it follows the certain rule and eventually turn to a string default([object Object]).
+*number - string is invalid , therefore its outputs NaN  
+*/
+
+let obj2 = {a: 1, b: 5};
+console.log(10-obj2); 
+/**
+ * it still give NaN even is the onject is non empty bcoz ojbect have
+ * to go through the toprimitive where it converted to string with default 
+ * value and if want to change the output we have change the value of that
+ */
+
+let obj3 = {a: 1, b: 5, valueOf(){return 100}}; //overriding the value of conversion strin, which is coverted into an number by toNumber  
+console.log(10-obj3);
