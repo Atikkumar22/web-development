@@ -400,11 +400,13 @@ map can be a good option
 // console.log(totalPrice, totalPrice.price);
 
 
-//Abstract operations
+//Coersion
+//Abstract operations{https://262.ecma-international.org/#sec-abstract-operations}
 //toprimitive
+//in substraction 
 
-let obj = {};
-console.log(10-obj); 
+// let obj = {};
+// console.log(10-obj); 
 /*type conversion happening here , obj.valueOf -> object(tells value on obj is object)
 *toString -> [object Object] it gives output as a string object object (read ECMA docs)
 *now 10-obj will give NaN bcoz by Abstract op obj will be converted in toNumber but since it is 
@@ -412,13 +414,19 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 *number - string is invalid , therefore its outputs NaN  
 */
 
-let obj2 = {a: 1, b: 5};
-console.log(10-obj2); 
+// let obj2 = {a: 1, b: 5};
+// console.log(10-obj2); 
 /**
  * it still give NaN even is the onject is non empty bcoz ojbect have
  * to go through the toprimitive where it converted to string with default 
  * value and if want to change the output we have change the value of that
  */
 
-let obj3 = {a: 1, b: 5, valueOf(){return 100}}; //overriding the value of conversion strin, which is coverted into an number by toNumber  
-console.log(10-obj3);
+// let obj3 = {a: 1, b: 5, valueOf(){return 100}}; //overriding the value of conversion strin, which is coverted into an number by toNumber  
+// console.log(10-obj3);
+
+//addition
+let obj = {};
+console.log(obj); 
+console.log('10'+obj); // string + string(toPrimitive operations) = string
+console.log(10+obj); // converts the number to string and prints it as string
