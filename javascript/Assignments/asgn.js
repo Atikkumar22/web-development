@@ -434,24 +434,60 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 
 // variable scope
 
-console.log(name);
-//let name = "Atik"; //block scope  
-var name = "Atik"; // var is fnc or global scoped
-function fun(){
-    console.log(name)
-}
-fun();
-console.log(name)
+// console.log(name);
+// let name = "Atik"; //block scope  
+// var name = "Atik"; // var is fnc or global scoped
+// function sun(){
+//     console.log(name)
+// }
+// sun();
+// console.log(name)
  
-var teacher = "Sanket"; //global scope
-function fun(){         //global scope
-var teacher = "Pulkit"; //fnc scope
-console.log(teacher);   
+// var teacher = "Sanket"; //global scope
+// function fun(){         //global scope
+// var teacher = "Pulkit"; //fnc scope
+// console.log(teacher);   
+// }
+// function gun() {        //global scope
+// var student = "Atik";//fnc scope
+// console.log(student);
+// }
+// fun();
+// gun();
+// console.log(teacher);
+
+//auto global scope
+// var fruit = "Mango";
+// function abc(){
+//     var fruit = "Tomato";
+//     juice = "orange"; //creates a global variable
+//     console.log(fruit);
+//     console.log(juice);
+// }
+// function fnc() {
+//     var fruit2 = "apple";
+//     console.log(fruit2);
+// }
+// console.log(juice); //throws error
+// abc();
+// fnc();
+// console.log(fruit);
+// console.log(juice); //auto global sccope
+
+//strict mode(to counter auto global)
+//hot ot use : "use strict"
+// in whole file or in a function
+
+//nested scope
+function rum(){ // GS
+    var x = 55; // FC -rum
+    function dum(){ //FC-rum
+        var y = 33; //FC-dum 
+        console.log(x);
+        console.log(y);
+    }
+    dum();
+    console.log(x);
+    // console.log(y); //error
 }
-function gun() {        //global scope
-var student = "Atik";//fnc scope
-console.log(student);
-}
-fun();
-gun();
-console.log(teacher);
+rum()
