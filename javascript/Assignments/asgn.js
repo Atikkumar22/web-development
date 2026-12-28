@@ -426,7 +426,32 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // console.log(10-obj3);
 
 //addition
-let obj = {};
-console.log(obj); 
-console.log('10'+obj); // string + string(toPrimitive operations) = string
-console.log(10+obj); // converts the number to string and prints it as string
+// let obj = {};
+// console.log(obj); 
+// console.log('10'+obj); // string + string(toPrimitive operations) = string
+// console.log(10+obj); // converts the number to string and prints it as string 
+
+
+// variable scope
+
+console.log(name);
+//let name = "Atik"; //block scope  
+var name = "Atik"; // var is fnc or global scoped
+function fun(){
+    console.log(name)
+}
+fun();
+console.log(name)
+ 
+var teacher = "Sanket"; //global scope
+function fun(){         //global scope
+var teacher = "Pulkit"; //fnc scope
+console.log(teacher);   
+}
+function gun() {        //global scope
+var student = "Atik";//fnc scope
+console.log(student);
+}
+fun();
+gun();
+console.log(teacher);
