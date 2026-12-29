@@ -597,13 +597,29 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // },0);
 // console.log('end of code'); //prints secondly
 
-console.log("Hello world");      //prints first
-for (let i = 0; i < 3; i++) {   // loops starts and goes on till i=3 and then end without thinking about settime
-    setTimeout(function exec() {
-        console.log("Timer done"); //will be in event prints third
-    }, 10);
-}
-for (let i = 0; i < 100000000000;i++) { //executes
-    // some task // 10s
-}
-console.log("end");  //print second
+// console.log("Hello world");      //prints first
+// for (let i = 0; i < 3; i++) {   // loops starts and goes on till i=3 and then end without thinking about settime
+//     setTimeout(function exec() {
+//         console.log("Timer done"); //will be in event prints third
+//     }, 10);
+// }
+// for (let i = 0; i < 100000000000;i++) { //executes
+//     // some task // 10s
+// }
+// console.log("end");  //print second
+
+
+//Promises
+/**
+ * readibility enhancers
+ * they can solve the problem of IOC
+ * in js , promises are special type of objects that get retured immediately when we call them
+ * promises act as a placeholder for the data we hope to get back sometime in the future.
+ * in these promise objects we can attach the functionalitu we want to execute once the future tsk is done
+ * once the future task is done, promises will automatically exec the attached functionality
+ * they are native to js
+ * isme teen conditions rehti h 
+    - pending(kaam chal raha h result ayega)
+    - fulfilled(kaam successful) {RESOLVED}
+    - rejected(kaam failed ya error) {REJECT}
+ */
