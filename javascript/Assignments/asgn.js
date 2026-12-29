@@ -591,8 +591,19 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // console.log("Bye");
 
 //basic js interview ques
-console.log("hello world");  //pehle print hoga
-setTimeout(function time(){
-    console.log('execute me please');  //set time pehle runtime me jayega uske baad event queue me wait karega rest of the non runtime code ka
-},0);
-console.log('end of code'); //prints secondly
+// console.log("hello world");  //pehle print hoga
+// setTimeout(function time(){
+//     console.log('execute me please');  //set time pehle runtime me jayega uske baad event queue me wait karega rest of the non runtime code ka
+// },0);
+// console.log('end of code'); //prints secondly
+
+console.log("Hello world");      //prints first
+for (let i = 0; i < 3; i++) {   // loops starts and goes on till i=3 and then end without thinking about settime
+    setTimeout(function exec() {
+        console.log("Timer done"); //will be in event prints third
+    }, 10);
+}
+for (let i = 0; i < 100000000000;i++) { //executes
+    // some task // 10s
+}
+console.log("end");  //print second
