@@ -510,19 +510,36 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 * pass that element in the argument function f and then store the returned
 * value inside an array.
 */
-function square(el){
-    return el*el;
+// function square(el){
+//     return el*el;
+// }
+// function cube(x){
+//     return x*x*x;
+// }
+// function EvenOdd(a){
+//     if(a%2 == 0){
+//         return 'Even'
+//     }else {return 'Odd'}
+// }
+// const arr = [1,2,3,4,5];
+// const result = arr.map(square) //square fnc is passed as an argument
+// const output = arr.map(cube) //we are not calling the fnc
+// const natija = arr.map(EvenOdd) //we are just writing the name of the fnc or referencing the fnc
+// console.log(result, output, natija)
+
+/* 
+*if the function that we are passing in map takes two arguments
+* then first argument will be accessign the actual value
+* second argument will be accessing index of that value
+*/
+const array = [2,5,4,9,6,7,3]
+function print(value, idx){
+    return `Element at index ${idx} is ${value}`
 }
-function cube(x){
-    return x*x*x;
-}
-function EvenOdd(a){
-    if(a%2 == 0){
-        return 'Even'
-    }else {return 'Odd'}
-}
-const arr = [1,2,3,4,5];
-const result = arr.map(square) //square fnc is passed as an argument
-const output = arr.map(cube) //we are not calling the fnc
-const natija = arr.map(EvenOdd) //we are just writing the name of the fnc or referencing the fnc
-console.log(result, output, natija)
+/*
+* here map is looping over every element
+* and then passing element, index in the function print
+*/
+const wow = array.map(print)
+console.log(wow)
+
