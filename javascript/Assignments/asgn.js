@@ -479,15 +479,50 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // in whole file or in a function
 
 //nested scope
-function rum(){ // GS
-    var x = 55; // FC -rum
-    function dum(){ //FC-rum
-        var y = 33; //FC-dum 
-        console.log(x);
-        console.log(y);
-    }
-    dum();
-    console.log(x);
-    // console.log(y); //error
+// function rum(){ // GS
+//     var x = 55; // FC -rum
+//     function dum(){ //FC-rum
+//         var y = 33; //FC-dum 
+//         console.log(x);
+//         console.log(y);
+//     }
+//     dum();
+//     console.log(x);
+//     // console.log(y); //error
+// }
+// rum()
+
+
+//Higher order function
+
+/**
+* map function
+* map is a higher order function available with arrays
+* it takes a function as an argument > f
+* it returns an array in which every value is actually populated by calling
+* function f with original array element as argument
+
+* Every element of the original array is passed one by one in the argument function f
+* whatever is the output for each individual element, we populate that output in
+* an array
+* 
+* map internallyiterates/loops ovr every element of the given original array
+* pass that element in the argument function f and then store the returned
+* value inside an array.
+*/
+function square(el){
+    return el*el;
 }
-rum()
+function cube(x){
+    return x*x*x;
+}
+function EvenOdd(a){
+    if(a%2 == 0){
+        return 'Even'
+    }else {return 'Odd'}
+}
+const arr = [1,2,3,4,5];
+const result = arr.map(square) //square fnc is passed as an argument
+const output = arr.map(cube) //we are not calling the fnc
+const natija = arr.map(EvenOdd) //we are just writing the name of the fnc or referencing the fnc
+console.log(result, output, natija)
