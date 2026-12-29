@@ -557,35 +557,42 @@ and object it is pass to toPrimitive where it follows the certain rule and event
  * js is sync is nature
  * js is single threaded
  */
-function timeConsumingByLoop() {                // 1.fnc executes
-    console.log("loop starts");                 // 1.loop start print
-    for (let i = 0; i < 10000000000; i++) {     // 1.for loop executes, js waits untill it is over to do processing
-        // some task
-    }                                           //js will be blocked here from further task for completing for loop , bcoz for is a native piece of js code
-    console.log("loop ends");                   // 1. loop ends
-}
-function timeConsumingByRuntimeFeature0() {     // 2.fnc execute
-    console.log("Starting timer");              // 2.stating timer prints 
-    setTimeout(function exec() {                // 2.settimeout is not a native feature it is given by runtime, where it executes to be printed agter 5 sec
-        console.log("Completed the timer0");    // 2. prints third bcoz it will be third in the event queue
-    }, 5000); // 5 sec timer
-}
-function timeConsumingByRuntimeFeature1() {     // 3.fnc executes
-    console.log("Starting timer");              // 3. prints 
-    setTimeout(function exec() {                // 3.settimeout goes to runtime 
-        console.log("Completed the timer1");    
-    }, 0); // 0 s timer                         // 3.executes imedietly and waits in the event queue / prints first since it will be before in the event queue 
-}
-function timeConsumingByRuntimeFeature2() {     // 4.fnc executes
-    console.log("Starting timer");              // 4. prints
-    setTimeout(function exec() {                // 4.settimeout goes to runtime 
-        console.log("Completed the timer2");   
-    }, 200); // 200 ms timer                    // 4.executes imedietly and waits in the event queue / prints second
-}
-console.log("Hi");
-timeConsumingByLoop();
-timeConsumingByRuntimeFeature0();
-timeConsumingByRuntimeFeature1();
-timeConsumingByRuntimeFeature2();
-timeConsumingByLoop();
-console.log("Bye");
+// function timeConsumingByLoop() {                // 1.fnc executes
+//     console.log("loop starts");                 // 1.loop start print
+//     for (let i = 0; i < 10000000000; i++) {     // 1.for loop executes, js waits untill it is over to do processing
+//         // some task
+//     }                                           //js will be blocked here from further task for completing for loop , bcoz for is a native piece of js code
+//     console.log("loop ends");                   // 1. loop ends
+// }
+// function timeConsumingByRuntimeFeature0() {     // 2.fnc execute
+//     console.log("Starting timer");              // 2.stating timer prints 
+//     setTimeout(function exec() {                // 2.settimeout is not a native feature it is given by runtime, where it executes to be printed agter 5 sec
+//         console.log("Completed the timer0");    // 2. prints third bcoz it will be third in the event queue
+//     }, 5000); // 5 sec timer
+// }
+// function timeConsumingByRuntimeFeature1() {     // 3.fnc executes
+//     console.log("Starting timer");              // 3. prints 
+//     setTimeout(function exec() {                // 3.settimeout goes to runtime 
+//         console.log("Completed the timer1");    
+//     }, 0); // 0 s timer                         // 3.executes imedietly and waits in the event queue / prints first since it will be before in the event queue 
+// }
+// function timeConsumingByRuntimeFeature2() {     // 4.fnc executes
+//     console.log("Starting timer");              // 4. prints
+//     setTimeout(function exec() {                // 4.settimeout goes to runtime 
+//         console.log("Completed the timer2");   
+//     }, 200); // 200 ms timer                    // 4.executes imedietly and waits in the event queue / prints second
+// }
+// console.log("Hi");
+// timeConsumingByLoop();
+// timeConsumingByRuntimeFeature0();
+// timeConsumingByRuntimeFeature1();
+// timeConsumingByRuntimeFeature2();
+// timeConsumingByLoop();
+// console.log("Bye");
+
+//basic js interview ques
+console.log("hello world");  //pehle print hoga
+setTimeout(function time(){
+    console.log('execute me please');  //set time pehle runtime me jayega uske baad event queue me wait karega rest of the non runtime code ka
+},0);
+console.log('end of code'); //prints secondly
