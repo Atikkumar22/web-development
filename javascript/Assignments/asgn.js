@@ -748,7 +748,7 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 //    })
 
 
-//que1. Write a function to download data from a url
+// que1. Write a function to download data from a url
 function DataDownload(ser,callback){
    console.log('Downloading the data from:', ser);
    setTimeout(() => {
@@ -757,21 +757,36 @@ function DataDownload(ser,callback){
       callback(downloaders)
    }, 10000);
 }
-
-DataDownload("https://example.com/images", function(data){
-   console.log("Your downloaded data: ", data)
-})
-
-
-
-
-
-
-
-
-
-
-
-
 //que2. Write a function to save that downloaded data in a file and return the filename
+function saveData(content,callback){
+   console.log('Data saving for the provided is being done:',content)
+   setTimeout(() => {
+      console.log("compeleted saving the data.");
+      const saved = "Data.md"
+      callback(saved);
+   }, 4000);
+}
+
+DataDownload("https://example.com/images", function process(data){
+   console.log("Your downloaded data: ", data);
+   
+   saveData("A set of images",function process(save){
+   console.log("your saved data is", save)
+});
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //que3. Write a function to upload the file written in previous step to a newurl
