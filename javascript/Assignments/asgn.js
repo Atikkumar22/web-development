@@ -650,9 +650,16 @@ console.log('Starting....');
 const p = createPromiseWithTimeout();
 console.log("We are now waiting for the promise to complete");
 console.log("Currently my promise object is like....",p);
-p
-.then(
-   function fulfillHandler(value){ console.log('Inside fulfill handler with value', value);},
-   function rejectionHandler(value){ console.log("Inside rejection handler with value", value);}   
+
+//consumtion of a promise - once a promise is fulfilled or rejected , the corresponding handlers are executed
+p.then(
+   function fulfillHandler(value){ 
+      console.log('Inside fulfill handler with value', value);
+      console.log('Promise after fulfillment is',p);
+   },
+   function rejectionHandler(value){ 
+      console.log("Inside rejection handler with value", value);
+      console.log('Promise after rejection is',p);
+   }   
 );
 
