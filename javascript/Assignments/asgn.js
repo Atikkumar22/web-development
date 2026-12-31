@@ -664,28 +664,44 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // );
 
 //microtask queue and macro/callback queue
-function createPromise() {
-   return new Promise(function exec(resolve, reject) {
-      console.log("Resolving the promise");
-      resolve("Done");
-   });
+// function createPromise() {
+//    return new Promise(function exec(resolve, reject) {
+//       console.log("Resolving the promise");
+//       resolve("Done");
+//    });
+// }
+
+// setTimeout(function process() {
+//    console.log("Timer completed");
+// }, 0);
+
+// const p = createPromise();
+// p.then(function fulfillHandler1(value) {
+//    console.log("we fulfilled1 with a value", value);
+// });
+// p.then(function fulfillHandler2(value) {
+//    console.log("we fulfilled2 with a value", value);
+// });
+// p.then(function fulfillHandler3(value) {
+//    console.log("we fulfilled3 with a value", value);
+// });
+
+// for (let i = 0; i < 1000000; i++) { }
+
+// console.log("ending");
+
+//Handling Inversion of control by promises
+/**callback inversion of control  */
+function download(url,cb){
+   console.log("started downloading content from", url);
+   setTimeout(() => {
+      console.log("Completed downloading after 5 sec");
+      const content = "abcssd";
+      // cb(content);
+      // cb(content); //calling callback two times her and it will be showed two times , acting in inversion of control // or we might not call this atall and it will still execute 
+   }, 5000);
 }
 
-setTimeout(function process() {
-   console.log("Timer completed");
-}, 0);
-
-const p = createPromise();
-p.then(function fulfillHandler1(value) {
-   console.log("we fulfilled1 with a value", value);
-});
-p.then(function fulfillHandler2(value) {
-   console.log("we fulfilled2 with a value", value);
-});
-p.then(function fulfillHandler3(value) {
-   console.log("we fulfilled3 with a value", value);
-});
-
-for (let i = 0; i < 10000000000; i++) { }
-
-console.log("ending");
+download("www.ddsjd.com", function processDownload(data){
+   console.log("Downloaded data is ", data)
+})
