@@ -691,17 +691,37 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // console.log("ending");
 
 //Handling Inversion of control by promises
+
 /**callback inversion of control  */
-function download(url,cb){
+// function download(url,cb){
+//    console.log("started downloading content from", url);
+//    setTimeout(() => {
+//       console.log("Completed downloading after 5 sec");
+//       const content = "abcssd";
+//       // cb(content);
+//       // cb(content); //calling callback two times her and it will be showed two times , acting in inversion of control // or we might not call this atall and it will still execute 
+//    }, 5000);
+// }
+
+// download("www.ddsjd.com", function processDownload(data){
+//    console.log("Downloaded data is ", data)
+// })
+
+/**by promise */
+function download(url, cb) {
    console.log("started downloading content from", url);
-   setTimeout(() => {
-      console.log("Completed downloading after 5 sec");
-      const content = "abcssd";
-      // cb(content);
-      // cb(content); //calling callback two times her and it will be showed two times , acting in inversion of control // or we might not call this atall and it will still execute 
-   }, 5000);
+   return new Promise(function exe(res, rej) {
+      setTimeout(() => {
+         console.log("Completed downloading after 5 sec");
+         const content = "abcssd";
+         res(content);
+         res(content); //only be downloaded once //even if it is not here it will be in pending state 
+      }, 5000);
+   })
+
 }
 
-download("www.ddsjd.com", function processDownload(data){
-   console.log("Downloaded data is ", data)
+download("www.ddsjd.com")
+.then(function fulfilledHandler(value){
+   console.log('Content downloaded is', value)
 })
