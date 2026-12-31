@@ -727,22 +727,51 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // })
 
 /** .then chaining */
-x = Promise.resolve("foo")
-   .then(function p1(string) {
-      return new Promise((resolve, reject) => {
-         setTimeout(() => {
-            string += "bar"; //foobar
-            resolve(string);
-         }, 10000);
-      });
-   })
-  y = x.then(function p2(string) {
-      setTimeout(() => {
-         string += "baz";
-         console.log(string); // foobarbaz
-      }, 1);
-      return string; //foobar
-   })
-   y.then(function p3(string) {
-      console.log(string); // foobar
-   })
+// x = Promise.resolve("foo")
+//    .then(function p1(string) {
+//       return new Promise((resolve, reject) => {
+//          setTimeout(() => {
+//             string += "bar"; //foobar
+//             resolve(string);
+//          }, 10000);
+//       });
+//    })
+//   y = x.then(function p2(string) {
+//       setTimeout(() => {
+//          string += "baz";
+//          console.log(string); // foobarbaz
+//       }, 1);
+//       return string; //foobar
+//    })
+//    y.then(function p3(string) {
+//       console.log(string); // foobar
+//    })
+
+
+//que1. Write a function to download data from a url
+function DataDownload(ser,callback){
+   console.log('Downloading the data from:', ser);
+   setTimeout(() => {
+      console.log("Downloading is completed");
+      const downloaders = "A set of images";
+      callback(downloaders)
+   }, 10000);
+}
+
+DataDownload("https://example.com/images", function(data){
+   console.log("Your downloaded data: ", data)
+})
+
+
+
+
+
+
+
+
+
+
+
+
+//que2. Write a function to save that downloaded data in a file and return the filename
+//que3. Write a function to upload the file written in previous step to a newurl
