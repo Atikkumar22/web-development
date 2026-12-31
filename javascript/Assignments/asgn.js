@@ -625,41 +625,67 @@ and object it is pass to toPrimitive where it follows the certain rule and event
  */
 //syntax: new Promise(function f(resolve,reject){})
 
-function getRandomInt(max){
-   return Math.floor(Math.random()*max);
-}
+// function getRandomInt(max){
+//    return Math.floor(Math.random()*max);
+// }
 
-function createPromiseWithTimeout(){
-   return new Promise(function executor(resolve, reject){
-      console.log('Entering the executor callback in the promise constructor');
-      setTimeout(function(){
-         let num = getRandomInt(10);
-         if(num%2 == 0){
-            // if the random number is even we fullfill
-            resolve(num); 
-         }else{
-            //if the random number is odd we reject
-            reject(num);
-         }
-      },10000);
+// function createPromiseWithTimeout(){
+//    return new Promise(function executor(resolve, reject){
+//       console.log('Entering the executor callback in the promise constructor');
+//       setTimeout(function(){
+//          let num = getRandomInt(10);
+//          if(num%2 == 0){
+//             // if the random number is even we fullfill
+//             resolve(num); 
+//          }else{
+//             //if the random number is odd we reject
+//             reject(num);
+//          }
+//       },10000);
+//    });
+//    console.log('Exiting the executor callback in the promise constructor');
+// }
+
+// console.log('Starting....');
+// const p = createPromiseWithTimeout();
+// console.log("We are now waiting for the promise to complete");
+// console.log("Currently my promise object is like....",p);
+
+// //consumtion of a promise - once a promise is fulfilled or rejected , the corresponding handlers are executed
+// p.then(
+//    function fulfillHandler(value){ 
+//       console.log('Inside fulfill handler with value', value);
+//       console.log('Promise after fulfillment is',p);
+//    },
+//    function rejectionHandler(value){ 
+//       console.log("Inside rejection handler with value", value);
+//       console.log('Promise after rejection  is',p);
+//    }   
+// );
+
+//microtask queue and macro/callback queue
+function createPromise() {
+   return new Promise(function exec(resolve, reject) {
+      console.log("Resolving the promise");
+      resolve("Done");
    });
-   console.log('Exiting the eexecutor callback in the promise constructor');
 }
 
-console.log('Starting....');
-const p = createPromiseWithTimeout();
-console.log("We are now waiting for the promise to complete");
-console.log("Currently my promise object is like....",p);
+setTimeout(function process() {
+   console.log("Timer completed");
+}, 0);
 
-//consumtion of a promise - once a promise is fulfilled or rejected , the corresponding handlers are executed
-p.then(
-   function fulfillHandler(value){ 
-      console.log('Inside fulfill handler with value', value);
-      console.log('Promise after fulfillment is',p);
-   },
-   function rejectionHandler(value){ 
-      console.log("Inside rejection handler with value", value);
-      console.log('Promise after rejection is',p);
-   }   
-);
+const p = createPromise();
+p.then(function fulfillHandler1(value) {
+   console.log("we fulfilled1 with a value", value);
+});
+p.then(function fulfillHandler2(value) {
+   console.log("we fulfilled2 with a value", value);
+});
+p.then(function fulfillHandler3(value) {
+   console.log("we fulfilled3 with a value", value);
+});
 
+for (let i = 0; i < 10000000000; i++) { }
+
+console.log("ending");
