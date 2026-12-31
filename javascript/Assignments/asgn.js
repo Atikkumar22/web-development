@@ -708,20 +708,41 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // })
 
 /**by promise */
-function download(url, cb) {
-   console.log("started downloading content from", url);
-   return new Promise(function exe(res, rej) {
-      setTimeout(() => {
-         console.log("Completed downloading after 5 sec");
-         const content = "abcssd";
-         res(content);
-         res(content); //only be downloaded once //even if it is not here it will be in pending state 
-      }, 5000);
+// function download(url, cb) {
+//    console.log("started downloading content from", url);
+//    return new Promise(function exe(res, rej) {
+//       setTimeout(() => {
+//          console.log("Completed downloading after 5 sec");
+//          const content = "abcssd";
+//          res(content);
+//          res(content); //only be downloaded once //even if it is not here it will be in pending state 
+//       }, 5000);
+//    })
+
+// }
+
+// download("www.ddsjd.com")
+// .then(function fulfilledHandler(value){
+//    console.log('Content downloaded is', value)
+// })
+
+/** .then chaining */
+x = Promise.resolve("foo")
+   .then(function p1(string) {
+      return new Promise((resolve, reject) => {
+         setTimeout(() => {
+            string += "bar"; //foobar
+            resolve(string);
+         }, 10000);
+      });
    })
-
-}
-
-download("www.ddsjd.com")
-.then(function fulfilledHandler(value){
-   console.log('Content downloaded is', value)
-})
+  y = x.then(function p2(string) {
+      setTimeout(() => {
+         string += "baz";
+         console.log(string); // foobarbaz
+      }, 1);
+      return string; //foobar
+   })
+   y.then(function p3(string) {
+      console.log(string); // foobar
+   })
