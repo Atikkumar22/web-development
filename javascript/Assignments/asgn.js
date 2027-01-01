@@ -762,16 +762,29 @@ function saveData(content,callback){
    console.log('Data saving for the provided is being done:',content)
    setTimeout(() => {
       console.log("compeleted saving the data.");
-      const saved = "Data.md"
-      callback(saved);
+      const filename = "Data.md"
+      callback(filename);
    }, 4000);
 }
+//que3. Write a function to upload the file written in previous step to a new url
+function uploadData(filename, url, callback){
+   console.log('Uploading', filename ,'in' ,url);
+   setTimeout(() => {
+      console.log('Upload completed')
+      callback('Upload successful')
+   }, 8000);
+}
 
+//que1
 DataDownload("https://example.com/images", function process(data){
    console.log("Your downloaded data: ", data);
-   
+   //que2
    saveData("A set of images",function process(save){
-   console.log("your saved data is", save)
+   console.log("your saved data is", save);
+
+   uploadData(save,"https://example.com/images", function process(result){
+      console.log(result);
+   })
 });
 });
 
@@ -788,5 +801,3 @@ DataDownload("https://example.com/images", function process(data){
 
 
 
-
-//que3. Write a function to upload the file written in previous step to a newurl
