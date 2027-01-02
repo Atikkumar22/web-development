@@ -874,22 +874,22 @@ function outer(array){
       idx++ ;
       return {value: nextElement, done:false};
    }
-   return next;
+   return {next};
 }
 
 let iterator = outer([54,5,6,616,661,4,619,9]);
 
 
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
-console.log(iterator());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
 
 
 
