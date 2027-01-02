@@ -749,47 +749,59 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 
 
 // que1. Write a function to download data from a url
-function DataDownload(ser,callback){
-   console.log('Downloading the data from:', ser);
-   setTimeout(() => {
+// function DataDownload(ser,callback){
+//    console.log('Downloading the data from:', ser);
+//    setTimeout(() => {
+//       console.log("Downloading is completed");
+//       const downloaders = "A set of images";
+//       callback(downloaders)
+//    }, 10000);
+// }
+//que2. Write a function to save that downloaded data in a file and return the filename
+// function saveData(content,callback){
+//    console.log('Data saving for the provided is being done:',content)
+//    setTimeout(() => {
+//       console.log("compeleted saving the data.");
+//       const filename = "Data.md"
+//       callback(filename);
+//    }, 4000);
+// }
+//que3. Write a function to upload the file written in previous step to a new url
+// function uploadData(filename, url, callback){
+//    console.log('Uploading', filename ,'in' ,url);
+//    setTimeout(() => {
+//       console.log('Upload completed')
+//       callback('Upload successful')
+//    }, 8000);
+// }
+//que1
+// DataDownload("https://example.com/images", function process(data) {
+//    console.log("Your downloaded data: ", data);
+//    //que2
+//    saveData(data, function process(save) {
+//       console.log("your saved data is", save);
+//       //que3
+//       uploadData(save, "https://example.com/images", function process(result) {
+//          console.log(result);
+//       })
+//    });
+// });
+
+//Using promise
+function DataDownload(url) {
+   console.log('Downloading the data from:',url);
+   return new Promise(function(res, rej){
+      setTimeout(() => {
       console.log("Downloading is completed");
       const downloaders = "A set of images";
-      callback(downloaders)
+      res(downloaders)
    }, 10000);
+});
 }
-//que2. Write a function to save that downloaded data in a file and return the filename
-function saveData(content,callback){
-   console.log('Data saving for the provided is being done:',content)
-   setTimeout(() => {
-      console.log("compeleted saving the data.");
-      const filename = "Data.md"
-      callback(filename);
-   }, 4000);
-}
-//que3. Write a function to upload the file written in previous step to a new url
-function uploadData(filename, url, callback){
-   console.log('Uploading', filename ,'in' ,url);
-   setTimeout(() => {
-      console.log('Upload completed')
-      callback('Upload successful')
-   }, 8000);
-}
-
-//que1
-DataDownload("https://example.com/images", function process(data){
-   console.log("Your downloaded data: ", data);
-   //que2
-   saveData("A set of images",function process(save){
-   console.log("your saved data is", save);
-
-   uploadData(save,"https://example.com/images", function process(result){
-      console.log(result);
+DataDownload("servers")
+   .then(function fulfillHandler(value) {
+      console.log('your data downloaded :', value)
    })
-});
-});
-
-
-
 
 
 
