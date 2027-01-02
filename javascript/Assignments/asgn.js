@@ -47,38 +47,38 @@
 
 // Assignment Operators
 
-// let a = 10; //. here. =. just . assignes . value . from. rhs . to. lhs
-// a +=  7; //. here . + =. is. actually . doing. a . =· a. +. 2
-// console.log("Value of a.after addition is", a);
-// a %= 3;
-// console. log("Value of a after storing remainder is", a);
-// a *= 5;
-// console.log("value after multiplication is", a);
-// a -= 3;
-// console.log("Value after subtraction is", a);
-// a = 2;
-// console.log("Value after division is", a);
-// a **= 2;
-// console.log("Value after exponent is", a);
+/* let a = 10; //. here. =. just . assignes . value . from. rhs . to. lhs
+a +=  7; //. here . + =. is. actually . doing. a . =· a. +. 2
+console.log("Value of a.after addition is", a);
+a %= 3;
+console. log("Value of a after storing remainder is", a);
+a *= 5;
+console.log("value after multiplication is", a);
+a -= 3;
+console.log("Value after subtraction is", a);
+a = 2;
+console.log("Value after division is", a);
+a **= 2;
+console.log("Value after exponent is", a); */
 
 // Relational Operators
-
-// let x = 10;
-// let y = 20;
-// let z = 5;
-// let a = 10;
-// console.log("x < z",x < z); // less than
-// console.log("y > z", y > z); // greater than
-// console.log("x <= z", x <= z); // less than equal to
-// console.log("x >= a", x >= a); // greater than equal to
-
+/* 
+let x = 10;
+let y = 20;
+let z = 5;
+let a = 10;
+console.log("x < z",x < z); // less than
+console.log("y > z", y > z); // greater than
+console.log("x <= z", x <= z); // less than equal to
+console.log("x >= a", x >= a); // greater than equal to
+ */
 // // Logical Operators
-
-// console.log(true && false);
-// console.log(false || false);
-// console.log(true && true);
-// console.log((5<10) && (6 < 3));
-// console.log(!(3> 4));
+/* 
+console.log(true && false);
+console.log(false || false);
+console.log(true && true);
+console.log((5<10) && (6 < 3));
+console.log(!(3> 4)); */
 
 // Conditional 
 
@@ -910,7 +910,7 @@ console.log(iter.next());
 console.log(iter.next());
 console.log(iter.next()); */
 
-function* gener(){
+/* function* gener(){
    console.log('inside genrator')
    const x = 15;
    yield 1;
@@ -925,5 +925,51 @@ console.log(iter.next());
 console.log(iter.next());
 console.log(iter.next(20));
 console.log(iter.next());
-console.log(iter.next());
+console.log(iter.next()); */
 
+
+//Async - await
+
+function download(url) {
+   return new Promise(function exec(resolve, reject) {
+      console.log("Starting to download data from", url);
+      setTimeout(function down() {
+         console.log("Downloading completed");
+         const content = "ABCDEF";//.assumedummy .download.content
+         resolve(content);
+      }, 1000);
+})
+}
+function writeFile(data) {
+   return new Promise(function exec(resolve, reject) {
+      console.log("Started writing a file with", data);
+      setTimeout(function wrtie() {
+         console.log("Completed writing the data in a file");
+         const filename = "file.txt";
+         resolve(filename);
+      }, 5000);
+})
+}
+function uploadData(file, url) {
+   return new Promise(function exec(resolve, reject) {
+      console.log("Started uploading", file, "on", url);
+      setTimeout(function up() {
+         console.log("upload completed");
+         const response = "SUCCESS";
+         resolve(response);
+      }, 2000);
+})
+}
+async function steps() {
+   console.log("starting steps");
+   const downloadedData = await 10;
+   console.log("data downloaded is", downloadedData);
+   const fileWritten = await writeFile(downloadedData);
+   console.log("fiele written is", fileWritten);
+   const uploadResponse = await uploadData(fileWritten, "ww.drive.google.com");
+   console.log("Upload response is", uploadResponse);
+   return uploadResponse;
+}
+   
+steps();
+console.log("outside");
