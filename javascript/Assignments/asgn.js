@@ -863,8 +863,9 @@ console.log(res()); //3
 console.log(res()); //4
  */
 
+
 //iterator - have two property : value & done
-function outer(array){
+/* function outer(array){
    let idx = 0;
    function next(){
       if(idx == array.length){
@@ -889,7 +890,24 @@ console.log(iterator.next());
 console.log(iterator.next());
 console.log(iterator.next());
 console.log(iterator.next());
-console.log(iterator.next());
+console.log(iterator.next()); 
+*/
 
+
+//Generator
+function* gen(){     //generator function
+   console.log('I am inside the generator');
+   yield 1;
+   yield 2;
+   console.log('somewhere in the generatpr');
+   yield 3;
+   return 10; //return acts as the final yield after it will not execute
+   yield 4;
+}
+let iter = gen();
+console.log(iter.next());
+console.log(iter.next());
+console.log(iter.next());
+console.log(iter.next());
 
 
