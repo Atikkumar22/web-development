@@ -788,6 +788,7 @@ and object it is pass to toPrimitive where it follows the certain rule and event
 // });
 
 //Using promise
+/* 
 function DataDownload(url) {
    console.log('Downloading the data from:',url);
    return new Promise(function(res, rej){
@@ -830,11 +831,11 @@ DataDownload("servers")                             //DataDownload(...) resolves
        * If saveData or uploadData returns a Promise, returning it is what keeps the chain in order. 
        * Without return, the next .then() runs right away and gets undefined:
        */
-   })
-   /**
+//   })
+   /*
     * The next .then() waits for saveData’s Promise to settle, 
     * then receives its resolved value.
-    */
+    *
    .then(function fulfillHandler(value) {         //The second handler returns uploadData(...).
       console.log('Your data is saved :', value);
       return uploadData(value, "www.example.com")
@@ -843,13 +844,52 @@ DataDownload("servers")                             //DataDownload(...) resolves
    .then(function fulfillHandler(value) {
       console.log('Your data is Uploaded :', value);
    })
+*/
 
 
+//CLosure -theory MDN
+/* function abc(){
+   let i = 1 ;
+   function cc(){
+      i +=1 ;
+      return i;
+   }
+   return cc; //not calling just returning
+}
+
+let res = abc()     //[Function: cc]
+console.log(res()); //2  
+console.log(res()); //3
+console.log(res()); //4
+ */
+
+//iterator - have two property : value & done
+function outer(array){
+   let idx = 0;
+   function next(){
+      if(idx == array.length){
+         return {value: undefined, done: true}
+      }
+      const nextElement = array[idx];
+      idx++ ;
+      return {value: nextElement, done:false};
+   }
+   return next;
+}
+
+let iterator = outer([54,5,6,616,661,4,619,9]);
 
 
-
-
-
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
+console.log(iterator());
 
 
 
