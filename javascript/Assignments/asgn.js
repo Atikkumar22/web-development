@@ -930,7 +930,8 @@ console.log(iter.next()); */
 
 //Async - await
 
-function download(url) {
+//we did not write async in front of function here bcoz, we already created promises
+/* function download(url) {
    return new Promise(function exec(resolve, reject) {
       console.log("Starting to download data from", url);
       setTimeout(function down() {
@@ -960,6 +961,7 @@ function uploadData(file, url) {
       }, 2000);
 })
 }
+//async function always return promise
 async function steps() {
    console.log("starting steps");
    const downloadedData = await 10;
@@ -972,4 +974,28 @@ async function steps() {
 }
    
 steps();
-console.log("outside");
+console.log("outside"); */
+
+
+//try-catch error handling
+function download(url) {
+   return new Promise(function exec(resolve, reject) {
+      console.log("Starting to download data from", url);
+      setTimeout(function down() {
+         console.log("Downloading completed");
+         const content = "ABCDEF";
+         reject(content);
+      }, 1000);
+   })
+}
+
+async function steps() {
+   try {
+      console.log("starting steps");
+      const downloadedData = await download("xyz.com");
+      return downloadedData;
+   } catch (error) {
+      console.log("there was an error", error);
+   }
+}
+steps();
