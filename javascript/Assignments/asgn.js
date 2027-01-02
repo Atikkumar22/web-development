@@ -894,8 +894,8 @@ console.log(iterator.next());
 */
 
 
-//Generator
-function* gen(){     //generator function
+//Generator function
+/* function* gen(){     //generator function
    console.log('I am inside the generator');
    yield 1;
    yield 2;
@@ -908,6 +908,22 @@ let iter = gen();
 console.log(iter.next());
 console.log(iter.next());
 console.log(iter.next());
-console.log(iter.next());
+console.log(iter.next()); */
 
+function* gener(){
+   console.log('inside genrator')
+   const x = 15;
+   yield 1;
+   console.log('first yield happened');
+   const y = x + (yield 30);
+   console.log('second yield happened')
+   console.log(' after yield value of y :', y)
+}
+
+let iter = gener()
+console.log(iter.next());
+console.log(iter.next());
+console.log(iter.next(20));
+console.log(iter.next());
+console.log(iter.next());
 
