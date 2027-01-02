@@ -820,15 +820,26 @@ function uploadData(filename, url){
 });
 }
 
-DataDownload("servers")
-   .then(function fulfillHandler(value) {
+//.then chaining
+DataDownload("servers")                             //DataDownload(...) resolves with downloaded data.
+   .then(function fulfillHandler(value) {           //The first handler returns saveData(value)
       console.log('your data downloaded :', value);
       return saveData(value)
+      //return passes each step’s result to the next .then() and makes the chain wait for that step to finish.
+      /**
+       * If saveData or uploadData returns a Promise, returning it is what keeps the chain in order. 
+       * Without return, the next .then() runs right away and gets undefined:
+       */
    })
-   .then(function fulfillHandler(value) {
+   /**
+    * The next .then() waits for saveData’s Promise to settle, 
+    * then receives its resolved value.
+    */
+   .then(function fulfillHandler(value) {         //The second handler returns uploadData(...).
       console.log('Your data is saved :', value);
-      return uploadData(value,"www.example.com")
+      return uploadData(value, "www.example.com")
    })
+   //the last .then() waits for the upload and receives its resolved value.
    .then(function fulfillHandler(value) {
       console.log('Your data is Uploaded :', value);
    })
