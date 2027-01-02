@@ -798,11 +798,40 @@ function DataDownload(url) {
    }, 10000);
 });
 }
+
+function saveData(content){
+   console.log('Data saving for the provided is being done:',content)
+   return new Promise(function(res, rej){
+   setTimeout(() => {
+      console.log("compeleted saving the data.");
+      const filename = "Data.md"
+      res(filename);
+   }, 4000);
+});
+}
+
+function uploadData(filename, url){
+   return new Promise(function(res,rej){
+   console.log('Uploading', filename ,'in' ,url);
+   setTimeout(() => {
+      console.log('Upload completed')
+      res('Upload successful')
+   }, 8000);
+});
+}
+
 DataDownload("servers")
    .then(function fulfillHandler(value) {
-      console.log('your data downloaded :', value)
+      console.log('your data downloaded :', value);
+      return saveData(value)
    })
-
+   .then(function fulfillHandler(value) {
+      console.log('Your data is saved :', value);
+      return uploadData(value,"www.example.com")
+   })
+   .then(function fulfillHandler(value) {
+      console.log('Your data is Uploaded :', value);
+   })
 
 
 
